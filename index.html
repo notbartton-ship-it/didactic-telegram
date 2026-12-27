@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now — Dziennik prac</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      background: #111111;
+      color: #e5e7eb;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 20px 24px 12px;
+      border-bottom: 1px solid #262626;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; }
+    p { font-size: 0.9rem; color: #9ca3af; margin-top: 4px; }
+    [data-simplex-channel-preview] { flex: 1; min-height: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>/now</h1>
+      <p>Krótkie notatki, postępy prac i zmiany w projektach.</p>
+    </header>
+    <div data-simplex-channel-preview
+      data-channel-link="https://smp15.simplex.im/c#TWOJ_LINK"
+      data-channel-id="TWOJE_CHANNEL_ID"
+      data-relay-domains="relay1.example.com"
+      data-app-download-buttons="off"
+      data-color-scheme="dark"
+      data-dark-background="#111111"
+    ></div>
+  </main>
+  <script src="https://simplex.chat/js/channel-preview.js"></script>
+</body>
+</html>
