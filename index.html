@@ -3,56 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Status usług</title>
+  <title>Tablica ogłoszeń — Wydarzenie</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { height: 100%; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #f8fafc; color: #0f172a; }
-    html.dark body { background: #0f172a; color: #f8fafc; }
-
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 64px;
-      padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    html, body {
+      height: 100%;
       background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
-      z-index: 10;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-    html.dark header { background: #1e293b; border-color: #334155; }
-
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
-    button {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
+    .layout { display: flex; flex-direction: column; height: 100%; }
+    .banner {
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
     }
-    html.dark button { border-color: #475569; }
-    [data-simplex-channel-preview] { height: 100%; }
+    [data-simplex-channel-preview] { flex: 1; min-height: 0; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand"><span class="dot"></span> Status systemu</div>
-    <button onclick="document.documentElement.classList.toggle('dark')">Zmień motyw</button>
-  </header>
-
-  <div data-simplex-channel-preview
-    data-channel-id="J-lgMNJVhJXIbuogkfXguZ3RjgFdgxUwUNnWGgUl6V8="
-    data-relay-domains="relay2.simplex.chat,relay3.simplex.chat,relay1.simplex.chat"
-    data-app-download-buttons="off"
-    data-color-scheme="site"
-    data-light-background="#f8fafc"
-    data-dark-background="#0f172a"
-    data-top-offset="64"
-  ></div>
+  <div class="layout">
+    <div class="banner">
+      <span>Komunikaty organizatora na żywo</span>
+      <span>Zeskanuj kod QR, aby dostawać powiadomienia</span>
+    </div>
+    <div data-simplex-channel-preview
+      data-channel-link="https://smp17.simplex.im/c#uEW8mXHBeKin3oZ63ZzGcLeSCXwSBADsuXG_LXfsI6w"
+      data-channel-id="J-lgMNJVhJXIbuogkfXguZ3RjgFdgxUwUNnWGgUl6V8="
+      data-relay-domains="relay2.simplex.chat,relay3.simplex.chat,relay1.simplex.chat"
+      data-app-download-buttons="on"
+      data-color-scheme="light"
+      data-light-background="#ffffff"
+      data-top-offset="0"
+    ></div>
+  </div>
   <script src="https://simplex.chat/js/channel-preview.js"></script>
 </body>
 </html>
