@@ -3,46 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Now — Dziennik prac</title>
+  <title>Status usług</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      height: 100%;
-      background: #111111;
-      color: #e5e7eb;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    main {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    html, body { height: 100%; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; }
+    html.dark body { background: #0f172a; color: #f8fafc; }
+
     header {
-      padding: 20px 24px 12px;
-      border-bottom: 1px solid #262626;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      z-index: 10;
     }
-    h1 { font-size: 1.25rem; font-weight: 600; }
-    p { font-size: 0.9rem; color: #9ca3af; margin-top: 4px; }
-    [data-simplex-channel-preview] { flex: 1; min-height: 0; }
+    html.dark header { background: #1e293b; border-color: #334155; }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; }
+    button {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    html.dark button { border-color: #475569; }
+    [data-simplex-channel-preview] { height: 100%; }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>/now</h1>
-      <p>Krótkie notatki, postępy prac i zmiany w projektach.</p>
-    </header>
-    <div data-simplex-channel-preview
-      data-channel-link="https://smp15.simplex.im/c#TWOJ_LINK"
-      data-channel-id="TWOJE_CHANNEL_ID"
-      data-relay-domains="relay1.example.com"
-      data-app-download-buttons="off"
-      data-color-scheme="dark"
-      data-dark-background="#111111"
-    ></div>
-  </main>
+  <header>
+    <div class="brand"><span class="dot"></span> Status systemu</div>
+    <button onclick="document.documentElement.classList.toggle('dark')">Zmień motyw</button>
+  </header>
+
+  <div data-simplex-channel-preview
+    data-channel-id="J-lgMNJVhJXIbuogkfXguZ3RjgFdgxUwUNnWGgUl6V8="
+    data-relay-domains="relay2.simplex.chat,relay3.simplex.chat,relay1.simplex.chat"
+    data-app-download-buttons="off"
+    data-color-scheme="site"
+    data-light-background="#f8fafc"
+    data-dark-background="#0f172a"
+    data-top-offset="64"
+  ></div>
   <script src="https://simplex.chat/js/channel-preview.js"></script>
 </body>
 </html>
