@@ -3,42 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tablica ogłoszeń — Wydarzenie</title>
+  <title>Hub projektu</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      height: 100%;
-      background: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .layout { display: flex; flex-direction: column; height: 100%; }
-    .banner {
-      background: #1d4ed8;
-      color: #ffffff;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 600;
-    }
-    [data-simplex-channel-preview] { flex: 1; min-height: 0; }
+    html, body { height: 100%; background: #141416; font-family: system-ui, sans-serif; }
+    .page { max-width: 1080px; height: 100%; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tiles img { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; display: block; }
+    .stream { flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; border: 1px solid #27272a; }
+    [data-simplex-channel-preview] { height: 100%; }
+    [data-simplex-channel-preview] [class*="info"],
+    [data-simplex-channel-preview] [class*="header"],
+    [data-simplex-channel-preview] [class*="about"],
+    [data-simplex-channel-preview] [class*="subscribers"] { display: none !important; }
+    @media (max-width: 700px) { .tiles { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <div class="banner">
-      <span>Komunikaty organizatora na żywo</span>
-      <span>Zeskanuj kod QR, aby dostawać powiadomienia</span>
+  <div class="page">
+    <div class="tiles">
+      <img alt="Kafelek 1" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180'%3E%3Crect width='400' height='180' fill='%232563eb'/%3E%3Ctext x='28' y='105' fill='%23fff' font-family='system-ui,sans-serif' font-size='30' font-weight='700'%3EAPI%3C/text%3E%3C/svg%3E">
+      <img alt="Kafelek 2" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180'%3E%3Crect width='400' height='180' fill='%23059669'/%3E%3Ctext x='28' y='105' fill='%23fff' font-family='system-ui,sans-serif' font-size='30' font-weight='700'%3EINFRA%3C/text%3E%3C/svg%3E">
+      <img alt="Kafelek 3" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='180'%3E%3Crect width='400' height='180' fill='%237c3aed'/%3E%3Ctext x='28' y='105' fill='%23fff' font-family='system-ui,sans-serif' font-size='30' font-weight='700'%3EUI%3C/text%3E%3C/svg%3E">
     </div>
-    <div data-simplex-channel-preview
-      data-channel-link="https://smp17.simplex.im/c#uEW8mXHBeKin3oZ63ZzGcLeSCXwSBADsuXG_LXfsI6w"
-      data-channel-id="J-lgMNJVhJXIbuogkfXguZ3RjgFdgxUwUNnWGgUl6V8="
-      data-relay-domains="relay2.simplex.chat,relay3.simplex.chat,relay1.simplex.chat"
-      data-app-download-buttons="on"
-      data-color-scheme="light"
-      data-light-background="#ffffff"
-      data-top-offset="0"
-    ></div>
+    <div class="stream">
+      <div data-simplex-channel-preview
+        data-channel-id="J-lgMNJVhJXIbuogkfXguZ3RjgFdgxUwUNnWGgUl6V8="
+        data-relay-domains="relay2.simplex.chat,relay3.simplex.chat,relay1.simplex.chat"
+        data-app-download-buttons="off"
+        data-color-scheme="dark"
+        data-dark-background="#141416"
+      ></div>
+    </div>
   </div>
   <script src="https://simplex.chat/js/channel-preview.js"></script>
 </body>
